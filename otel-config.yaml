@@ -1,0 +1,38 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+
+processors:
+  batch:
+    # Lotea exportaciones para optimizar el envío
+    send_batch_size: 1024
+    send_batch_max_size: 2048
+
+exporters:
+  otlphttp/tempo:
+    # Envía trazas a Tempo
+    endpoint: http://tempo:4318
+
+  loki:
+    # Envía logs a Loki
+    endpoint: http://loki:3100/loki/api/v1/push
+
+  prometheusremotewrite:
+    # Envía métricas a Prometheus vía remote write
+    endpoint: http://prom:9090/api/v1/write
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/tempo]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [prometheusremotewrite]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [loki]

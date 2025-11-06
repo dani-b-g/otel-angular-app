@@ -1,0 +1,29 @@
+{
+  "id": null,
+  "uid": "traces",
+  "title": "Traces",
+  "schemaVersion": 30,
+  "version": 1,
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "traceQL",
+      "id": 1,
+      "title": "Buscar trazas",
+      "datasource": { "uid": "tempo", "type": "tempo" },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "{service.name='otel-angular-app'}"
+        }
+      ],
+      "options": {
+        "showSearch": true
+      }
+    }
+  ],
+  "refresh": "15s"
+}

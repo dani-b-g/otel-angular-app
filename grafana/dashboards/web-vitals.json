@@ -1,0 +1,123 @@
+{
+  "id": null,
+  "uid": "webvitals",
+  "title": "Web Vitals",
+  "schemaVersion": 30,
+  "version": 1,
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "id": 1,
+      "title": "Largest Contentful Paint (p95)",
+      "datasource": { "uid": "prometheus", "type": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(web_vital_lcp_value_bucket[5m])) by (le))",
+          "legendFormat": "LCP p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "showLegend": true }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 2,
+      "title": "Cumulative Layout Shift (p95)",
+      "datasource": { "uid": "prometheus", "type": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(web_vital_cls_value_bucket[5m])) by (le))",
+          "legendFormat": "CLS p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "showLegend": true }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 3,
+      "title": "Interaction to Next Paint (p95)",
+      "datasource": { "uid": "prometheus", "type": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(web_vital_inp_value_bucket[5m])) by (le))",
+          "legendFormat": "INP p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "showLegend": true }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 4,
+      "title": "First Contentful Paint (p95)",
+      "datasource": { "uid": "prometheus", "type": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(web_vital_fcp_value_bucket[5m])) by (le))",
+          "legendFormat": "FCP p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "showLegend": true }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 5,
+      "title": "Time To First Byte (p95)",
+      "datasource": { "uid": "prometheus", "type": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(web_vital_ttfb_value_bucket[5m])) by (le))",
+          "legendFormat": "TTFB p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "showLegend": true }
+      }
+    }
+  ],
+  "refresh": "10s"
+}

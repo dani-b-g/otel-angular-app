@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+
+# Prometheus no necesita remote_write explícito: los datos provienen del Collector via remote write
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
